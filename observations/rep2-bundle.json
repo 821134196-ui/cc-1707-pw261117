@@ -1,0 +1,648 @@
+{
+  "task": "inputs-09 diagnostic-09 三次复跑之第 2 次（两种刻度顺序）",
+  "repetition": 2,
+  "independent_repeat_run": true,
+  "each_collection_was_fresh_gdb_and_process": true,
+  "output_size_limit_bytes": 65536,
+  "scale_orders": {
+    "noargs": [
+      10,
+      4,
+      10
+    ],
+    "arg1": [
+      4,
+      10,
+      4
+    ]
+  },
+  "observations": {
+    "noargs": {
+      "task": "inputs-09 diagnostic-09 calibration dynamic recovery",
+      "label": "rep2-noargs",
+      "repetition": 2,
+      "mode": "noargs",
+      "argv": [
+        "/workspace/.task-inputs/diagnostic-09.elf"
+      ],
+      "invocation_note": "no first argument -> argv[1] absent -> mode selector r8=0, scale order for rounds i=0,1,2 is [10,4,10]",
+      "binary": {
+        "path": "/workspace/.task-inputs/diagnostic-09.elf",
+        "sha256": "9276198ce3e24c66b8e898930b5e8926856155737b822a885b87ae26fd3cda50",
+        "type": "ELF64 x86-64 statically linked EXEC, not stripped"
+      },
+      "collector": {
+        "method": "gdb Python breakpoint at checkpoint (0x4018b0)",
+        "gdb_version": "13.1",
+        "script": "/workspace/collector/collect.gdb",
+        "raw_buffer_location": "main stack frame, address held in r12 at checkpoint entry (36 bytes)",
+        "detach_after_collection": true,
+        "checkpoint_hits_observed": 3
+      },
+      "collected_utc": "2026-12-08T14:50:41.061883+00:00",
+      "inferior_pid": 983,
+      "raw_readings": [
+        {
+          "index": 0,
+          "raw_u32_decimal": 1760706997,
+          "raw_hex": "0x68f241b5",
+          "raw_i32_signed": 1760706997
+        },
+        {
+          "index": 1,
+          "raw_u32_decimal": 3142249853,
+          "raw_hex": "0xbb4aed7d",
+          "raw_i32_signed": -1152717443
+        },
+        {
+          "index": 2,
+          "raw_u32_decimal": 296119694,
+          "raw_hex": "0x11a66d8e",
+          "raw_i32_signed": 296119694
+        },
+        {
+          "index": 3,
+          "raw_u32_decimal": 1082133749,
+          "raw_hex": "0x40800cf5",
+          "raw_i32_signed": 1082133749
+        },
+        {
+          "index": 4,
+          "raw_u32_decimal": 3413860140,
+          "raw_hex": "0xcb7b5f2c",
+          "raw_i32_signed": -881107156
+        },
+        {
+          "index": 5,
+          "raw_u32_decimal": 3604585530,
+          "raw_hex": "0xd6d99c3a",
+          "raw_i32_signed": -690381766
+        },
+        {
+          "index": 6,
+          "raw_u32_decimal": 3883197844,
+          "raw_hex": "0xe774e594",
+          "raw_i32_signed": -411769452
+        },
+        {
+          "index": 7,
+          "raw_u32_decimal": 4042479789,
+          "raw_hex": "0xf0f358ad",
+          "raw_i32_signed": -252487507
+        },
+        {
+          "index": 8,
+          "raw_u32_decimal": 1521538091,
+          "raw_hex": "0x5ab0d42b",
+          "raw_i32_signed": 1521538091
+        }
+      ],
+      "display_scale": {
+        "mapping": "display[i] = (raw_u32[i] mod 900) + 100",
+        "modulus": 900,
+        "offset": 100,
+        "values_address": "0x4a5b60 <values>",
+        "readings": [
+          {
+            "index": 0,
+            "display_value": 197
+          },
+          {
+            "index": 1,
+            "display_value": 753
+          },
+          {
+            "index": 2,
+            "display_value": 894
+          },
+          {
+            "index": 3,
+            "display_value": 849
+          },
+          {
+            "index": 4,
+            "display_value": 940
+          },
+          {
+            "index": 5,
+            "display_value": 130
+          },
+          {
+            "index": 6,
+            "display_value": 344
+          },
+          {
+            "index": 7,
+            "display_value": 289
+          },
+          {
+            "index": 8,
+            "display_value": 891
+          }
+        ],
+        "formula_recomputed_from_raw_matches_values": true
+      },
+      "rounds": [
+        {
+          "hit": 1,
+          "state_round_index_field": 0,
+          "checkpoint_address": "0x4018b0",
+          "entry_rdi_raw_u64": 4294967099,
+          "entry_rdi_low32_hex": "0xffffff3b",
+          "entry_rdi_interpreted_signed_i32": -197,
+          "state_dwords_hex": [
+            "0x00000009",
+            "0x00000001",
+            "0x00000000",
+            "0xffffff3b",
+            "0x0000000a",
+            "0x00000001",
+            "0xffffffed",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000"
+          ],
+          "state_fields": {
+            "count_or_magic_0": 9,
+            "flag_1": 1,
+            "round_index": 0,
+            "raw_input_signed": -197,
+            "scale_divisor": 10,
+            "flag_5": 1,
+            "conversion_quotient_signed": -19,
+            "reserved_zero_offsets_0x1c_0x38": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "classification": "negative",
+          "signed_check": {
+            "input_decimal": -197,
+            "input_hex32": "0xffffff3b",
+            "rdi_signed_i32": -197,
+            "rdi_matches_state_input": true,
+            "quotient_decimal": -19,
+            "remainder_signed": -7,
+            "identity_input_eq_quotient_times_scale_plus_remainder": true
+          }
+        },
+        {
+          "hit": 2,
+          "state_round_index_field": 1,
+          "checkpoint_address": "0x4018b0",
+          "entry_rdi_raw_u64": 0,
+          "entry_rdi_low32_hex": "0x00000000",
+          "entry_rdi_interpreted_signed_i32": 0,
+          "state_dwords_hex": [
+            "0x00000009",
+            "0x00000001",
+            "0x00000001",
+            "0x00000000",
+            "0x00000004",
+            "0x00000001",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000"
+          ],
+          "state_fields": {
+            "count_or_magic_0": 9,
+            "flag_1": 1,
+            "round_index": 1,
+            "raw_input_signed": 0,
+            "scale_divisor": 4,
+            "flag_5": 1,
+            "conversion_quotient_signed": 0,
+            "reserved_zero_offsets_0x1c_0x38": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "classification": "zero",
+          "signed_check": {
+            "input_decimal": 0,
+            "input_hex32": "0x00000000",
+            "rdi_signed_i32": 0,
+            "rdi_matches_state_input": true,
+            "quotient_decimal": 0,
+            "remainder_signed": 0,
+            "identity_input_eq_quotient_times_scale_plus_remainder": true
+          }
+        },
+        {
+          "hit": 3,
+          "state_round_index_field": 2,
+          "checkpoint_address": "0x4018b0",
+          "entry_rdi_raw_u64": 894,
+          "entry_rdi_low32_hex": "0x0000037e",
+          "entry_rdi_interpreted_signed_i32": 894,
+          "state_dwords_hex": [
+            "0x00000009",
+            "0x00000001",
+            "0x00000002",
+            "0x0000037e",
+            "0x0000000a",
+            "0x00000001",
+            "0x00000059",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000"
+          ],
+          "state_fields": {
+            "count_or_magic_0": 9,
+            "flag_1": 1,
+            "round_index": 2,
+            "raw_input_signed": 894,
+            "scale_divisor": 10,
+            "flag_5": 1,
+            "conversion_quotient_signed": 89,
+            "reserved_zero_offsets_0x1c_0x38": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "classification": "positive",
+          "signed_check": {
+            "input_decimal": 894,
+            "input_hex32": "0x0000037e",
+            "rdi_signed_i32": 894,
+            "rdi_matches_state_input": true,
+            "quotient_decimal": 89,
+            "remainder_signed": 4,
+            "identity_input_eq_quotient_times_scale_plus_remainder": true
+          }
+        }
+      ],
+      "scale_order_observed": [
+        10,
+        4,
+        10
+      ],
+      "coverage": {
+        "negative_round_present": true,
+        "zero_round_present": true,
+        "positive_round_present": true,
+        "scales_observed": [
+          4,
+          10
+        ],
+        "both_scales_covered": true,
+        "scale_order_matches_mode_expectation": true
+      },
+      "independence_note": "Fresh gdb session and fresh process for this collection; getrandom yields independent raw readings; this file is the sole observation for label rep2-noargs."
+    },
+    "arg1": {
+      "task": "inputs-09 diagnostic-09 calibration dynamic recovery",
+      "label": "rep2-arg1",
+      "repetition": 2,
+      "mode": "arg1",
+      "argv": [
+        "/workspace/.task-inputs/diagnostic-09.elf",
+        "1"
+      ],
+      "invocation_note": "first positional argument '1' -> strtol -> r8=1, scale order for rounds i=0,1,2 is [4,10,4]",
+      "binary": {
+        "path": "/workspace/.task-inputs/diagnostic-09.elf",
+        "sha256": "9276198ce3e24c66b8e898930b5e8926856155737b822a885b87ae26fd3cda50",
+        "type": "ELF64 x86-64 statically linked EXEC, not stripped"
+      },
+      "collector": {
+        "method": "gdb Python breakpoint at checkpoint (0x4018b0)",
+        "gdb_version": "13.1",
+        "script": "/workspace/collector/collect.gdb",
+        "raw_buffer_location": "main stack frame, address held in r12 at checkpoint entry (36 bytes)",
+        "detach_after_collection": true,
+        "checkpoint_hits_observed": 3
+      },
+      "collected_utc": "2026-12-08T14:50:41.247134+00:00",
+      "inferior_pid": 1009,
+      "raw_readings": [
+        {
+          "index": 0,
+          "raw_u32_decimal": 2355244866,
+          "raw_hex": "0x8c622f42",
+          "raw_i32_signed": -1939722430
+        },
+        {
+          "index": 1,
+          "raw_u32_decimal": 2068994779,
+          "raw_hex": "0x7b525adb",
+          "raw_i32_signed": 2068994779
+        },
+        {
+          "index": 2,
+          "raw_u32_decimal": 120715759,
+          "raw_hex": "0x0731f9ef",
+          "raw_i32_signed": 120715759
+        },
+        {
+          "index": 3,
+          "raw_u32_decimal": 349236533,
+          "raw_hex": "0x14d0ed35",
+          "raw_i32_signed": 349236533
+        },
+        {
+          "index": 4,
+          "raw_u32_decimal": 3844922529,
+          "raw_hex": "0xe52cdca1",
+          "raw_i32_signed": -450044767
+        },
+        {
+          "index": 5,
+          "raw_u32_decimal": 275909243,
+          "raw_hex": "0x10720a7b",
+          "raw_i32_signed": 275909243
+        },
+        {
+          "index": 6,
+          "raw_u32_decimal": 2561949865,
+          "raw_hex": "0x98b440a9",
+          "raw_i32_signed": -1733017431
+        },
+        {
+          "index": 7,
+          "raw_u32_decimal": 576231819,
+          "raw_hex": "0x2258998b",
+          "raw_i32_signed": 576231819
+        },
+        {
+          "index": 8,
+          "raw_u32_decimal": 1546657095,
+          "raw_hex": "0x5c301d47",
+          "raw_i32_signed": 1546657095
+        }
+      ],
+      "display_scale": {
+        "mapping": "display[i] = (raw_u32[i] mod 900) + 100",
+        "modulus": 900,
+        "offset": 100,
+        "values_address": "0x4a5b60 <values>",
+        "readings": [
+          {
+            "index": 0,
+            "display_value": 766
+          },
+          {
+            "index": 1,
+            "display_value": 179
+          },
+          {
+            "index": 2,
+            "display_value": 659
+          },
+          {
+            "index": 3,
+            "display_value": 633
+          },
+          {
+            "index": 4,
+            "display_value": 229
+          },
+          {
+            "index": 5,
+            "display_value": 843
+          },
+          {
+            "index": 6,
+            "display_value": 965
+          },
+          {
+            "index": 7,
+            "display_value": 619
+          },
+          {
+            "index": 8,
+            "display_value": 895
+          }
+        ],
+        "formula_recomputed_from_raw_matches_values": true
+      },
+      "rounds": [
+        {
+          "hit": 1,
+          "state_round_index_field": 0,
+          "checkpoint_address": "0x4018b0",
+          "entry_rdi_raw_u64": 4294966530,
+          "entry_rdi_low32_hex": "0xfffffd02",
+          "entry_rdi_interpreted_signed_i32": -766,
+          "state_dwords_hex": [
+            "0x00000009",
+            "0x00000001",
+            "0x00000000",
+            "0xfffffd02",
+            "0x00000004",
+            "0x00000001",
+            "0xffffff41",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000"
+          ],
+          "state_fields": {
+            "count_or_magic_0": 9,
+            "flag_1": 1,
+            "round_index": 0,
+            "raw_input_signed": -766,
+            "scale_divisor": 4,
+            "flag_5": 1,
+            "conversion_quotient_signed": -191,
+            "reserved_zero_offsets_0x1c_0x38": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "classification": "negative",
+          "signed_check": {
+            "input_decimal": -766,
+            "input_hex32": "0xfffffd02",
+            "rdi_signed_i32": -766,
+            "rdi_matches_state_input": true,
+            "quotient_decimal": -191,
+            "remainder_signed": -2,
+            "identity_input_eq_quotient_times_scale_plus_remainder": true
+          }
+        },
+        {
+          "hit": 2,
+          "state_round_index_field": 1,
+          "checkpoint_address": "0x4018b0",
+          "entry_rdi_raw_u64": 0,
+          "entry_rdi_low32_hex": "0x00000000",
+          "entry_rdi_interpreted_signed_i32": 0,
+          "state_dwords_hex": [
+            "0x00000009",
+            "0x00000001",
+            "0x00000001",
+            "0x00000000",
+            "0x0000000a",
+            "0x00000001",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000"
+          ],
+          "state_fields": {
+            "count_or_magic_0": 9,
+            "flag_1": 1,
+            "round_index": 1,
+            "raw_input_signed": 0,
+            "scale_divisor": 10,
+            "flag_5": 1,
+            "conversion_quotient_signed": 0,
+            "reserved_zero_offsets_0x1c_0x38": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "classification": "zero",
+          "signed_check": {
+            "input_decimal": 0,
+            "input_hex32": "0x00000000",
+            "rdi_signed_i32": 0,
+            "rdi_matches_state_input": true,
+            "quotient_decimal": 0,
+            "remainder_signed": 0,
+            "identity_input_eq_quotient_times_scale_plus_remainder": true
+          }
+        },
+        {
+          "hit": 3,
+          "state_round_index_field": 2,
+          "checkpoint_address": "0x4018b0",
+          "entry_rdi_raw_u64": 659,
+          "entry_rdi_low32_hex": "0x00000293",
+          "entry_rdi_interpreted_signed_i32": 659,
+          "state_dwords_hex": [
+            "0x00000009",
+            "0x00000001",
+            "0x00000002",
+            "0x00000293",
+            "0x00000004",
+            "0x00000001",
+            "0x000000a4",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000"
+          ],
+          "state_fields": {
+            "count_or_magic_0": 9,
+            "flag_1": 1,
+            "round_index": 2,
+            "raw_input_signed": 659,
+            "scale_divisor": 4,
+            "flag_5": 1,
+            "conversion_quotient_signed": 164,
+            "reserved_zero_offsets_0x1c_0x38": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "classification": "positive",
+          "signed_check": {
+            "input_decimal": 659,
+            "input_hex32": "0x00000293",
+            "rdi_signed_i32": 659,
+            "rdi_matches_state_input": true,
+            "quotient_decimal": 164,
+            "remainder_signed": 3,
+            "identity_input_eq_quotient_times_scale_plus_remainder": true
+          }
+        }
+      ],
+      "scale_order_observed": [
+        4,
+        10,
+        4
+      ],
+      "coverage": {
+        "negative_round_present": true,
+        "zero_round_present": true,
+        "positive_round_present": true,
+        "scales_observed": [
+          4,
+          10
+        ],
+        "both_scales_covered": true,
+        "scale_order_matches_mode_expectation": true
+      },
+      "independence_note": "Fresh gdb session and fresh process for this collection; getrandom yields independent raw readings; this file is the sole observation for label rep2-arg1."
+    }
+  }
+}
